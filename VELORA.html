@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VÉLORA — Premium fashion boutique. Authentic Moncler, Nike, Adidas, Gucci, Louis Vuitton.">
+  <title>VÉLORA — Your Style. Your Statement.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+/* VÉLORA - Premium Fashion E-commerce */
+:root {
+  --black: #0a0a0a;
+  --black-soft: #141414;
+  --ivory: #f8f5f0;
+  --ivory-dark: #e8e4dc;
+  --champagne: #c9a86c;
+  --champagne-light: #e0c992;
+  --champagne-dark: #a68b4b;
+  --gold: #d4af37;
+  --white: #ffffff;
+  --gray: #8a8a8a;
+  --gray-light: #c0c0c0;
+  --success: #2e7d32;
+  --error: #c62828;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --shadow: 0 20px 60px rgba(0,0,0,0.3);
+  --radius: 4px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--black);
+  color: var(--ivory);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, .btn {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition);
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201, 168, 108, 0.15);
+  transition: var(--transition);
+}
+
+.header.scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+.header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--champagne);
+  text-transform: uppercase;
+}
+
+.logo span {
+  color: var(--ivory);
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--champagne);
+  transition: width 0.3s ease;
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+  width: 100%;
+}
+
+.nav a:hover {
+  color: var(--champagne);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--ivory);
+  font-size: 1.25rem;
+  position: relative;
+  padding: 0.5rem;
+}
+
+.icon-btn:hover {
+  color: var(--champagne);
+}
+
+.cart-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--champagne);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,108,0.2);
+  color: var(--ivory);
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  width: 200px;
+  transition: var(--transition);
+}
+
+.search-box input:focus {
+  width: 260px;
+  border-color: var(--champagne);
+  outline: none;
+}
+
+.search-box i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--ivory);
+  font-size: 1.5rem;
+}
+
+/* Hero Cinema */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.9) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  color: var(--ivory);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
+
+.hero h1 span {
+  color: var(--champagne);
+  font-style: italic;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--gray-light);
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.7s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--champagne);
+  color: var(--black);
+  padding: 1rem 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  border: 1px solid var(--champagne);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.9s forwards;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--champagne);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(201,168,108,0.3);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  color: var(--champagne);
+  padding: 1rem 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  border: 1px solid var(--champagne);
+}
+
+.btn-outline:hover {
+  background: var(--champagne);
+  color: var(--black);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gray);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator span {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--champagne), transparent);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* Sections */
+.section {
+  padding: 6rem 2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--ivory);
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  color: var(--gray);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: var(--black-soft);
+  border: 1px solid rgba(201,168,108,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+  group: true;
+}
+
+.product-card:hover {
+  border-color: rgba(201,168,108,0.4);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.product-image {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.08);
+}
+
+.product-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--champagne);
+  color: var(--black);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.75rem;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.product-badge.sale {
+  background: var(--error);
+  color: white;
+}
+
+.product-actions {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: var(--transition);
+  z-index: 2;
+}
+
+.product-card:hover .product-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-actions .btn-icon {
+  background: var(--ivory);
+  color: var(--black);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.product-actions .btn-icon:hover {
+  background: var(--champagne);
+}
+
+.product-info {
+  padding: 1.25rem;
+}
+
+.product-brand {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 0.35rem;
+}
+
+.product-name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--ivory);
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.price-current {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--champagne);
+}
+
+.price-old {
+  font-size: 0.9rem;
+  color: var(--gray);
+  text-decoration: line-through;
+}
+
+/* Brands Marquee */
+.brands-section {
+  padding: 4rem 0;
+  background: var(--black-soft);
+  overflow: hidden;
+}
+
+.brands-track {
+  display: flex;
+  gap: 4rem;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+.brand-item {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  color: var(--gray);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.brand-item:hover {
+  color: var(--champagne);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Categories */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.category-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.1);
+}
+
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+}
+
+.category-overlay h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.category-overlay span {
+  font-size: 0.85rem;
+  color: var(--champagne);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Cinema Video Section */
+.cinema-section {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  overflow: hidden;
+  margin: 4rem 0;
+}
+
+.cinema-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cinema-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10,10,10,0.8) 0%, transparent 50%, rgba(10,10,10,0.6) 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 5%;
+}
+
+.cinema-content {
+  max-width: 500px;
+}
+
+.cinema-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.cinema-content p {
+  color: var(--gray-light);
+  margin-bottom: 2rem;
+}
+
+/* Footer */
+.footer {
+  background: var(--black-soft);
+  border-top: 1px solid rgba(201,168,108,0.15);
+  padding: 5rem 2rem 2rem;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand .logo {
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.footer-brand p {
+  color: var(--gray);
+  font-size: 0.9rem;
+  max-width: 300px;
+  margin-bottom: 1.5rem;
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.socials a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201,168,108,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ivory);
+}
+
+.socials a:hover {
+  background: var(--champagne);
+  color: var(--black);
+  border-color: var(--champagne);
+}
+
+.footer-col h4 {
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 1.5rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-col a {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.footer-col a:hover {
+  color: var(--ivory);
+}
+
+.footer-bottom {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+
+/* Cart Sidebar */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 400px;
+  max-width: 100%;
+  height: 100vh;
+  background: var(--black-soft);
+  border-left: 1px solid rgba(201,168,108,0.2);
+  z-index: 2000;
+  transition: right 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-sidebar.open {
+  right: 0;
+}
+
+.cart-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(201,168,108,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-header h3 {
+  font-size: 1.25rem;
+}
+
+.cart-close {
+  background: none;
+  border: none;
+  color: var(--ivory);
+  font-size: 1.5rem;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.cart-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.cart-item img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-name {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.cart-item-meta {
+  font-size: 0.8rem;
+  color: var(--gray);
+  margin-bottom: 0.5rem;
+}
+
+.cart-item-price {
+  color: var(--champagne);
+  font-weight: 600;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.qty-controls button {
+  width: 28px;
+  height: 28px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,108,0.2);
+  color: var(--ivory);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.qty-controls button:hover {
+  background: var(--champagne);
+  color: var(--black);
+}
+
+.cart-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(201,168,108,0.15);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.cart-total span:last-child {
+  color: var(--champagne);
+  font-weight: 600;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1500;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Product Page */
+.product-page {
+  padding-top: 120px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 4rem;
+}
+
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-main-img {
+  aspect-ratio: 3/4;
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.product-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-thumbs {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.product-thumbs img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.7;
+}
+
+.product-thumbs img.active,
+.product-thumbs img:hover {
+  border-color: var(--champagne);
+  opacity: 1;
+}
+
+.product-details h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-details .brand {
+  color: var(--champagne);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.product-details .price {
+  font-size: 1.5rem;
+  color: var(--champagne);
+  margin-bottom: 1.5rem;
+}
+
+.product-details .desc {
+  color: var(--gray-light);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.size-selector, .color-selector {
+  margin-bottom: 1.5rem;
+}
+
+.size-selector label, .color-selector label {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--gray);
+}
+
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.size-btn {
+  min-width: 48px;
+  height: 44px;
+  padding: 0 0.75rem;
+  background: transparent;
+  border: 1px solid rgba(201,168,108,0.3);
+  color: var(--ivory);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.size-btn:hover,
+.size-btn.selected {
+  border-color: var(--champagne);
+  background: rgba(201,168,108,0.15);
+  color: var(--champagne);
+}
+
+.size-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.color-options {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.color-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.color-btn.selected {
+  border-color: var(--champagne);
+  box-shadow: 0 0 0 2px var(--black), 0 0 0 4px var(--champagne);
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 1.1rem;
+  background: var(--champagne);
+  color: var(--black);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  margin-top: 1rem;
+}
+
+.add-to-cart-btn:hover {
+  background: var(--champagne-light);
+  transform: translateY(-2px);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  align-items: center;
+}
+
+.filter-select {
+  background: var(--black-soft);
+  border: 1px solid rgba(201,168,108,0.2);
+  color: var(--ivory);
+  padding: 0.6rem 1.25rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--champagne);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .nav { display: none; }
+  .mobile-toggle { display: block; }
+  .categories { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .product-page { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .header-inner { padding: 0 1rem; height: 70px; }
+  .search-box input { width: 140px; }
+  .search-box input:focus { width: 180px; }
+  .section { padding: 4rem 1rem; }
+  .categories { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .cart-sidebar { width: 100%; right: -100%; }
+  .hero h1 { font-size: 2.2rem; }
+}
+
+/* Mobile Nav */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 80%;
+  max-width: 320px;
+  height: 100vh;
+  background: var(--black-soft);
+  z-index: 2000;
+  padding: 2rem;
+  transition: left 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mobile-nav.open {
+  left: 0;
+}
+
+.mobile-nav a {
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Utility */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-2 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 2rem; }
+
+/* Page content fade */
+.page-content {
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+/* Checkout */
+.checkout-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--black-soft);
+  border: 1px solid rgba(201,168,108,0.2);
+  color: var(--ivory);
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--champagne);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--black-soft);
+  border: 1px solid var(--champagne);
+  color: var(--ivory);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  z-index: 3000;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <button class="mobile-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      <a href="#home" class="logo">VÉ<span>LORA</span></a>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#new">New Arrivals</a>
+        <a href="#men">Men</a>
+        <a href="#women">Women</a>
+        <a href="#sneakers">Sneakers</a>
+        <a href="#brands">Brands</a>
+        <a href="#sale">Sale</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="search" placeholder="Search..." aria-label="Search products">
+        </div>
+        <button class="icon-btn cart-btn" aria-label="Shopping cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav">
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#new" onclick="closeMobile()">New Arrivals</a>
+    <a href="#men" onclick="closeMobile()">Men</a>
+    <a href="#women" onclick="closeMobile()">Women</a>
+    <a href="#sneakers" onclick="closeMobile()">Sneakers</a>
+    <a href="#brands" onclick="closeMobile()">Brands</a>
+    <a href="#sale" onclick="closeMobile()">Sale</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </nav>
+
+  <div class="overlay"></div>
+
+  <!-- Cart Sidebar -->
+  <aside class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Bag</h3>
+      <button class="cart-close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="cart-total-amount">€0,00</span>
+      </div>
+      <a href="#checkout" class="btn-primary" style="width:100%;justify-content:center;" onclick="closeCart()">Checkout</a>
+    </div>
+  </aside>
+
+  <main id="main-content"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">VÉ<span>LORA</span></a>
+        <p>A modern European fashion boutique offering authentic pieces from the world’s most iconic houses.</p>
+        <p style="margin-top:1rem;font-size:0.9rem;color:var(--gray-light);line-height:1.7;">
+          <a href="tel:+31687507589" style="color:var(--champagne);">06 8750 7589</a><br>
+          <a href="mailto:Vélora@Yahoo.com" style="color:var(--champagne);">Vélora@Yahoo.com</a><br>
+          <a href="https://wa.me/31687507589" target="_blank" rel="noopener" style="color:var(--champagne);">WhatsApp: 06 8750 7589</a>
+        </p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://wa.me/31687507589" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#new">New Arrivals</a></li>
+          <li><a href="#men">Men</a></li>
+          <li><a href="#women">Women</a></li>
+          <li><a href="#sneakers">Sneakers</a></li>
+          <li><a href="#sale">Sale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Brands</h4>
+        <ul>
+          <li><a href="#brands/Moncler">Moncler</a></li>
+          <li><a href="#brands/Nike">Nike</a></li>
+          <li><a href="#brands/Adidas">Adidas</a></li>
+          <li><a href="#brands/Gucci">Gucci</a></li>
+          <li><a href="#brands/Louis%20Vuitton">Louis Vuitton</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact">Shipping & Returns</a></li>
+          <li><a href="#contact">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 VÉLORA. All rights reserved.</span>
+      <span>Independent retailer · Authentic products only</span>
+    </div>
+  </footer>
+
+  <script>
+// VÉLORA Product Catalog - Authentic branded products (demo store)
+// Prices in EUR. Images are illustrative/high-quality representations.
+
+const PRODUCTS = [
+  {
+    id: 'moncler-maya-blue',
+    name: 'Maya Hooded Short Down Jacket',
+    brand: 'Moncler',
+    category: 'jackets',
+    gender: 'men',
+    price: 1895,
+    salePrice: null,
+    colors: ['Navy Blue', 'Black', 'Cobalt'],
+    sizes: ['0', '1', '2', '3', '4', '5'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MTMwZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMzMyMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+TUFZQTwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MTMwZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMzMyMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+TUFZQTwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+', 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBlMGUwZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJiMjYxYSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+UkVWRUFMPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4=', 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyMTAwZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMzMjkxYyIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+REVUQUlMPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4='],
+    description: 'An iconic design, the Moncler Maya short down jacket is instantly recognisable. Crafted from nylon laqué with premium down fill, featuring the signature Moncler logo patch on the sleeve and a detachable hood. Perfect for urban winter elegance.',
+    newArrival: true,
+    featured: true
+  },
+  {
+    id: 'moncler-bieza',
+    name: 'Bieza Down Field Jacket',
+    brand: 'Moncler',
+    category: 'jackets',
+    gender: 'men',
+    price: 2890,
+    salePrice: null,
+    colors: ['Dark Blue', 'Black'],
+    sizes: ['1', '2', '3', '4', '5'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzExMTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0MzAzOCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+QklFWkE8L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIzMCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI5NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2YyIgc3Ryb2tlLW9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg==',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzExMTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0MzAzOCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+QklFWkE8L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIzMCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI5NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2YyIgc3Ryb2tlLW9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg=='],
+    description: 'Revisiting classic fieldwear, the Bieza puffer reimagines the field jacket through down quilting and water-repellent nylon. Multiple pockets and a refined silhouette for modern outdoor luxury.',
+    newArrival: true,
+    featured: true
+  },
+  {
+    id: 'nike-air-max-orange',
+    name: 'Air Max 1 Orange Blaze',
+    brand: 'Nike',
+    category: 'sneakers',
+    gender: 'unisex',
+    price: 149.99,
+    salePrice: 119.99,
+    colors: ['Orange/White', 'Black/White'],
+    sizes: ['40', '41', '42', '43', '44', '45'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0MTQxNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJlMmUyZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPk5JS0U8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5TTkVBS0VSPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4=',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0MTQxNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJlMmUyZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPk5JS0U8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5TTkVBS0VSPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4='],
+    description: 'The Nike Air Max 1 delivers timeless style with visible Air cushioning. Premium leather and mesh upper, iconic silhouette that has defined street fashion for decades.',
+    newArrival: false,
+    featured: true
+  },
+  {
+    id: 'nike-red-sneaker',
+    name: 'Air Force 1 Low Red',
+    brand: 'Nike',
+    category: 'sneakers',
+    gender: 'unisex',
+    price: 119.99,
+    salePrice: null,
+    colors: ['University Red', 'White'],
+    sizes: ['39', '40', '41', '42', '43', '44', '45'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFkMTAxMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMWMxYyIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPk5JS0U8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5SRUQgRURJVElPTjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFkMTAxMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMWMxYyIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPk5JS0U8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5SRUQgRURJVElPTjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+'],
+    description: 'The classic Nike Air Force 1 Low in bold University Red. Full-grain leather upper, Nike Air sole unit, and the unmistakable silhouette that remains a streetwear staple worldwide.',
+    newArrival: true,
+    featured: false
+  },
+  {
+    id: 'adidas-ultraboost',
+    name: 'Ultraboost 22',
+    brand: 'Adidas',
+    category: 'sneakers',
+    gender: 'unisex',
+    price: 189.95,
+    salePrice: 149.95,
+    colors: ['Core Black', 'Cloud White'],
+    sizes: ['40', '41', '42', '43', '44', '45', '46'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyMTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2MzAzYiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPkFESURBUzwvdGV4dD4KPHRleHQgeD0iNDAwIiB5PSI4NTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMTAiIGZpbGw9IiNjOWE4NmMiPlNORUFLRVI8L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIzMCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI5NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2YyIgc3Ryb2tlLW9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg==',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyMTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2MzAzYiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPkFESURBUzwvdGV4dD4KPHRleHQgeD0iNDAwIiB5PSI4NTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMTAiIGZpbGw9IiNjOWE4NmMiPlNORUFLRVI8L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIzMCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI5NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2YyIgc3Ryb2tlLW9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg=='],
+    description: 'Experience epic energy return with the Adidas Ultraboost 22. BOOST midsole technology, Primeknit+ upper for adaptive fit, and Continental™ rubber outsole for superior grip.',
+    newArrival: false,
+    featured: true
+  },
+  {
+    id: 'puma-suede',
+    name: 'Suede Classic XXI',
+    brand: 'Puma',
+    category: 'sneakers',
+    gender: 'unisex',
+    price: 89.95,
+    salePrice: null,
+    colors: ['Black/White', 'Navy', 'Red'],
+    sizes: ['39', '40', '41', '42', '43', '44'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEwMTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFmMzM0MCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlBVTUE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5TTkVBS0VSPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4=',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEwMTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFmMzM0MCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlBVTUE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5TTkVBS0VSPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4='],
+    description: 'The Puma Suede Classic XXI updates the iconic 1968 silhouette with modern materials while preserving the legendary form that defined casual cool for generations.',
+    newArrival: true,
+    featured: false
+  },
+  {
+    id: 'lacoste-polo',
+    name: 'Classic Fit L.12.12 Polo',
+    brand: 'Lacoste',
+    category: 'tops',
+    gender: 'men',
+    price: 110,
+    salePrice: 89,
+    colors: ['White', 'Navy', 'Black', 'Green'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFhMTYxMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMmYyMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlbDiUxPUkE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5DT0xMRUNUSU9OPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4=',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFhMTYxMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMmYyMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlbDiUxPUkE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5DT0xMRUNUSU9OPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4='],
+    description: 'The original Lacoste polo, crafted from Petit Piqué cotton. Iconic crocodile logo, classic fit, and the refined French elegance that has defined smart-casual dressing since 1933.',
+    newArrival: false,
+    featured: true
+  },
+  {
+    id: 'gucci-hoodie',
+    name: 'GG Jacquard Hoodie',
+    brand: 'Gucci',
+    category: 'hoodies',
+    gender: 'unisex',
+    price: 1450,
+    salePrice: null,
+    colors: ['Black', 'Beige'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0MTQxNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJhMmEyYSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzMwIDIzMCBRNDAwIDI5MCA0NzAgMjMwIEw1NDAgMjcwIEw1ODAgNDIwIEw1MjAgNDM1IEw1MDUgMzkwIEw1MDUgNjQwIEwyOTUgNjQwIEwyOTUgMzkwIEwyODAgNDM1IEwyMjAgNDIwIEwyNjAgMjcwIFogTTM0NSAyMzUgUTQwMCAzNDAgNDU1IDIzNSBNNDAwIDMzMCBMNDAwIDQyMCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPkhPT0RJRTwvdGV4dD4KPHRleHQgeD0iNDAwIiB5PSI4NTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMTAiIGZpbGw9IiNjOWE4NmMiPkVTU0VOVElBTFM8L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIzMCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI5NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2YyIgc3Ryb2tlLW9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg==',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0MTQxNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJhMmEyYSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzMwIDIzMCBRNDAwIDI5MCA0NzAgMjMwIEw1NDAgMjcwIEw1ODAgNDIwIEw1MjAgNDM1IEw1MDUgMzkwIEw1MDUgNjQwIEwyOTUgNjQwIEwyOTUgMzkwIEwyODAgNDM1IEwyMjAgNDIwIEwyNjAgMjcwIFogTTM0NSAyMzUgUTQwMCAzNDAgNDU1IDIzNSBNNDAwIDMzMCBMNDAwIDQyMCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPkhPT0RJRTwvdGV4dD4KPHRleHQgeD0iNDAwIiB5PSI4NTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMTAiIGZpbGw9IiNjOWE4NmMiPkVTU0VOVElBTFM8L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIzMCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI5NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2YyIgc3Ryb2tlLW9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg=='],
+    description: 'Luxurious Gucci hoodie featuring the signature GG jacquard motif. Soft cotton blend, relaxed fit, and refined details that embody contemporary Italian luxury streetwear.',
+    newArrival: true,
+    featured: true
+  },
+  {
+    id: 'lv-sneakers',
+    name: 'Trainer Sneaker',
+    brand: 'Louis Vuitton',
+    category: 'sneakers',
+    gender: 'men',
+    price: 990,
+    salePrice: null,
+    colors: ['White/Monogram', 'Black'],
+    sizes: ['40', '41', '42', '43', '44', '45'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyMTQxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2MmMzMyIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlNORUFLRVJTPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+Q09MTEVDVElPTjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyMTQxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2MmMzMyIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlNORUFLRVJTPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+Q09MTEVDVElPTjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+'],
+    description: 'The Louis Vuitton Trainer reinterprets the classic basketball shoe with LV monogram accents, premium calf leather, and exceptional craftsmanship for elevated everyday luxury.',
+    newArrival: false,
+    featured: true
+  },
+  {
+    id: 'moncler-women-jacket',
+    name: 'Lans Short Down Jacket',
+    brand: 'Moncler',
+    category: 'jackets',
+    gender: 'women',
+    price: 1595,
+    salePrice: 1295,
+    colors: ['Black', 'Ivory', 'Rose'],
+    sizes: ['00', '0', '1', '2', '3'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFjMTQxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNiMjgzMCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPldPTUVOPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+TkVXIFNFQVNPTjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFjMTQxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNiMjgzMCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPldPTUVOPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+TkVXIFNFQVNPTjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+'],
+    description: 'Feminine silhouette meets technical performance. The Moncler Lans features a refined fit, detachable hood, and the brand’s signature quality down fill for elegant cold-weather protection.',
+    newArrival: true,
+    featured: false
+  },
+  {
+    id: 'adidas-tracksuit',
+    name: 'Adicolor Classics Firebird Tracksuit',
+    brand: 'Adidas',
+    category: 'tracksuits',
+    gender: 'unisex',
+    price: 160,
+    salePrice: 120,
+    colors: ['Black/White', 'Navy', 'Green'],
+    sizes: ['S', 'M', 'L', 'XL'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE3MTUwZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM4MzAyMCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjcwIDM2MCBMNTMwIDM2MCBMNTYwIDY0MCBMMjQwIDY0MCBaIE0zMzAgMzYwIFEzMzAgMjcwIDQwMCAyNzAgUTQ3MCAyNzAgNDcwIDM2MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlbDiUxPUkE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5CT1VUSVFVRTwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE3MTUwZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM4MzAyMCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjcwIDM2MCBMNTMwIDM2MCBMNTYwIDY0MCBMMjQwIDY0MCBaIE0zMzAgMzYwIFEzMzAgMjcwIDQwMCAyNzAgUTQ3MCAyNzAgNDcwIDM2MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlbDiUxPUkE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5CT1VUSVFVRTwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+'],
+    description: 'Iconic 3-Stripes Firebird tracksuit. Soft tricot fabric, classic fit, and the unmistakable Adidas heritage that continues to influence global street style.',
+    newArrival: false,
+    featured: false
+  },
+  {
+    id: 'nike-tech-fleece',
+    name: 'Sportswear Tech Fleece Hoodie',
+    brand: 'Nike',
+    category: 'hoodies',
+    gender: 'men',
+    price: 109.99,
+    salePrice: null,
+    colors: ['Dark Grey', 'Black', 'Olive'],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0MTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJjMzM0MCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlbDiUxPUkE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5FRElUT1JJQUw8L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIzMCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI5NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2YyIgc3Ryb2tlLW9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg==',
+    images: ['data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0MTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJjMzM0MCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlbDiUxPUkE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5FRElUT1JJQUw8L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIzMCIgd2lkdGg9Ijc0MCIgaGVpZ2h0PSI5NDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2YyIgc3Ryb2tlLW9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg=='],
+    description: 'Lightweight warmth without bulk. Nike Tech Fleece features innovative dual-sided fabric construction, modern tapered fit, and signature Nike branding for elevated athletic style.',
+    newArrival: true,
+    featured: false
+  }
+];
+
+// Helper functions
+function getProductById(id) {
+  return PRODUCTS.find(p => p.id === id);
+}
+
+function getProductsByBrand(brand) {
+  return PRODUCTS.filter(p => p.brand.toLowerCase() === brand.toLowerCase());
+}
+
+function getProductsByCategory(category) {
+  return PRODUCTS.filter(p => p.category === category);
+}
+
+function getProductsByGender(gender) {
+  return PRODUCTS.filter(p => p.gender === gender || p.gender === 'unisex');
+}
+
+function getNewArrivals() {
+  return PRODUCTS.filter(p => p.newArrival);
+}
+
+function getFeatured() {
+  return PRODUCTS.filter(p => p.featured);
+}
+
+function getSaleProducts() {
+  return PRODUCTS.filter(p => p.salePrice !== null);
+}
+
+function formatPrice(price) {
+  return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(price);
+}
+
+// VÉLORA App Logic
+document.addEventListener('DOMContentLoaded', () => {
+  initHeader();
+  initCart();
+  initNavigation();
+  initSearch();
+  renderHome();
+  updateCartUI();
+});
+
+// ========== CART ==========
+let cart = JSON.parse(localStorage.getItem('velora_cart') || '[]');
+
+function saveCart() {
+  localStorage.setItem('velora_cart', JSON.stringify(cart));
+  updateCartUI();
+}
+
+function addToCart(productId, size, color, qty = 1) {
+  const product = getProductById(productId);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === productId && item.size === size && item.color === color);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({
+      id: productId,
+      name: product.name,
+      brand: product.brand,
+      price: product.salePrice || product.price,
+      image: product.image,
+      size,
+      color,
+      qty
+    });
+  }
+  saveCart();
+  showToast(`${product.brand} ${product.name} added to cart`);
+  openCart();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+  renderCartItems();
+}
+
+function updateQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty < 1) cart[index].qty = 1;
+  saveCart();
+  renderCartItems();
+}
+
+function getCartTotal() {
+  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+function updateCartUI() {
+  const countEl = document.querySelector('.cart-count');
+  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+  if (countEl) {
+    countEl.textContent = totalItems;
+    countEl.style.display = totalItems > 0 ? 'flex' : 'none';
+  }
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const container = document.querySelector('.cart-items');
+  const totalEl = document.querySelector('.cart-total-amount');
+  if (!container) return;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<p style="color:var(--gray);text-align:center;padding:2rem 0;">Your cart is empty</p>';
+  } else {
+    container.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <img src="${item.image}" alt="${item.name}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.brand} — ${item.name}</div>
+          <div class="cart-item-meta">${item.color} / Size ${item.size}</div>
+          <div class="cart-item-price">${formatPrice(item.price)}</div>
+          <div class="qty-controls">
+            <button onclick="updateQty(${i}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="updateQty(${i}, 1)">+</button>
+            <button onclick="removeFromCart(${i})" style="margin-left:auto;font-size:0.8rem;color:var(--gray);background:none;border:none;">Remove</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  if (totalEl) totalEl.textContent = formatPrice(getCartTotal());
+}
+
+function openCart() {
+  document.querySelector('.cart-sidebar')?.classList.add('open');
+  document.querySelector('.overlay')?.classList.add('show');
+}
+
+function closeCart() {
+  document.querySelector('.cart-sidebar')?.classList.remove('open');
+  document.querySelector('.overlay')?.classList.remove('show');
+}
+
+function initCart() {
+  document.querySelector('.cart-btn')?.addEventListener('click', openCart);
+  document.querySelector('.cart-close')?.addEventListener('click', closeCart);
+  document.querySelector('.overlay')?.addEventListener('click', () => {
+    closeCart();
+    document.querySelector('.mobile-nav')?.classList.remove('open');
+  });
+}
+
+// ========== HEADER & NAV ==========
+function initHeader() {
+  const header = document.querySelector('.header');
+  window.addEventListener('scroll', () => {
+    header?.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  document.querySelector('.mobile-toggle')?.addEventListener('click', () => {
+    document.querySelector('.mobile-nav')?.classList.toggle('open');
+    document.querySelector('.overlay')?.classList.toggle('show');
+  });
+}
+
+function initNavigation() {
+  // Hash-based simple routing
+  window.addEventListener('hashchange', handleRoute);
+  handleRoute();
+}
+
+function handleRoute() {
+  const hash = window.location.hash.slice(1) || 'home';
+  const [page, param] = hash.split('/');
+  
+  // Update active nav
+  document.querySelectorAll('.nav a, .mobile-nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === `#${page}` || (page === 'home' && a.getAttribute('href') === '#home'));
+  });
+
+  const main = document.getElementById('main-content');
+  if (!main) return;
+
+  switch (page) {
+    case 'home':
+      renderHome();
+      break;
+    case 'new':
+      renderProductGrid(getNewArrivals(), 'New Arrivals', 'Discover the latest pieces from our curated collection');
+      break;
+    case 'men':
+      renderProductGrid(getProductsByGender('men'), 'Men', 'Jackets, hoodies, sneakers and essentials for him');
+      break;
+    case 'women':
+      renderProductGrid(getProductsByGender('women'), 'Women', 'Elegant outerwear, sneakers and refined essentials');
+      break;
+    case 'sneakers':
+      renderProductGrid(getProductsByCategory('sneakers'), 'Sneakers', 'Iconic footwear from the world’s leading houses');
+      break;
+    case 'brands':
+      if (param) {
+        renderProductGrid(getProductsByBrand(param), param, `Explore the ${param} collection at VÉLORA`);
+      } else {
+        renderBrandsPage();
+      }
+      break;
+    case 'sale':
+      renderProductGrid(getSaleProducts(), 'Sale', 'Selected pieces at refined prices');
+      break;
+    case 'product':
+      renderProductPage(param);
+      break;
+    case 'cart':
+      openCart();
+      renderHome();
+      break;
+    case 'checkout':
+      renderCheckout();
+      break;
+    case 'about':
+      renderAbout();
+      break;
+    case 'contact':
+      renderContact();
+      break;
+    default:
+      renderHome();
+  }
+
+  window.scrollTo(0, 0);
+}
+
+// ========== RENDERERS ==========
+function renderHome() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = `
+    <!-- Hero Cinema -->
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBlMGUwZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJiMjYxYSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+UkVWRUFMPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4=">
+        <source src="videos/moncler-reveal-web.mp4" type="video/mp4">
+        <source src="videos/moncler-reveal.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">VÉLORA · Premium Fashion</p>
+        <h1>YOUR STYLE.<br><span>YOUR STATEMENT.</span></h1>
+        <p class="hero-sub">Discover curated collections from the world’s most iconic houses. Authentic. Elevated. Timeless.</p>
+        <a href="#new" class="btn-primary">SHOP NOW →</a>
+      </div>
+      <div class="scroll-indicator">
+        Scroll
+        <span></span>
+      </div>
+    </section>
+
+    <!-- Brands Marquee -->
+    <div class="brands-section">
+      <div class="brands-track">
+        ${['Nike','Moncler','Lacoste','Puma','Adidas','Louis Vuitton','Gucci','Nike','Moncler','Lacoste','Puma','Adidas','Louis Vuitton','Gucci'].map(b => `<a href="#brands/${b}" class="brand-item">${b}</a>`).join('')}
+      </div>
+    </div>
+
+    <!-- Featured / New -->
+    <section class="section">
+      <div class="section-header">
+        <p class="section-eyebrow">Curated Selection</p>
+        <h2 class="section-title">New Arrivals</h2>
+        <p class="section-desc">The latest from Moncler, Nike, Gucci and more — carefully selected for the discerning wardrobe.</p>
+      </div>
+      <div class="product-grid" id="featured-grid"></div>
+      <div class="text-center mt-2">
+        <a href="#new" class="btn-outline">View All New Arrivals</a>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" style="padding-top:0;">
+      <div class="section-header">
+        <p class="section-eyebrow">Explore</p>
+        <h2 class="section-title">Shop by Category</h2>
+      </div>
+      <div class="categories">
+        <a href="#men" class="category-card">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE1MTMwZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMzMyMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+TUFZQTwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+" alt="Men">
+          <div class="category-overlay">
+            <h3>Men</h3>
+            <span>Explore Collection →</span>
+          </div>
+        </a>
+        <a href="#women" class="category-card">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFjMTQxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNiMjgzMCIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPldPTUVOPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+TkVXIFNFQVNPTjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+" alt="Women">
+          <div class="category-overlay">
+            <h3>Women</h3>
+            <span>Explore Collection →</span>
+          </div>
+        </a>
+        <a href="#sneakers" class="category-card">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyMTQxNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2MmMzMyIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMjAwIDUyMCBRMjEwIDQwMCAyNjAgMzkwIEwzMzAgNDQwIFEzODAgNDYwIDQzMCA0MzAgTDQ3MCA0MDAgUTU2MCA0MjAgNTkwIDUwMCBMNjAwIDU0MCBRNjAwIDU2MCA1ODAgNTYwIEwyMjAgNTYwIFEyMDAgNTYwIDIwMCA1MjAgWiBNMjAwIDU0MCBMNjAwIDU0MCBNMzQwIDQ0NSBMMzYwIDQ4MCBNMzg1IDQ1MCBMNDA1IDQ4NSIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlNORUFLRVJTPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+Q09MTEVDVElPTjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9Ijk0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utb3BhY2l0eT0iLjI1Ii8+PC9zdmc+" alt="Sneakers">
+          <div class="category-overlay">
+            <h3>Sneakers</h3>
+            <span>Explore Collection →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Cinema Product Showcase -->
+    <section class="cinema-section">
+      <video class="cinema-video" autoplay muted loop playsinline poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBlMGUwZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJiMjYxYSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48cGF0aCBkPSJNMzAwIDI1MCBMMzYwIDIxNSBRNDAwIDI0MCA0NDAgMjE1IEw1MDAgMjUwIEw1NjAgNDAwIEw1MDUgNDIwIEw0OTAgMzcwIEw0OTAgNjQwIEwzMTAgNjQwIEwzMTAgMzcwIEwyOTUgNDIwIEwyNDAgNDAwIFogTTQwMCAyNDAgTDQwMCA2NDAiIC8+PC9nPgo8dGV4dCB4PSI0MDAiIHk9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNTQiIGxldHRlci1zcGFjaW5nPSI4IiBmaWxsPSIjZjhmNWYwIj5NT05DTEVSPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijg1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCIgZmlsbD0iI2M5YTg2YyI+UkVWRUFMPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4=">
+        <source src="videos/moncler-reveal-web.mp4" type="video/mp4">
+        <source src="videos/moncler-reveal.mp4" type="video/mp4">
+      </video>
+      <div class="cinema-overlay">
+        <div class="cinema-content">
+          <p class="section-eyebrow">Signature Piece</p>
+          <h2>Moncler Maya</h2>
+          <p>An iconic silhouette reimagined. Premium down, nylon laqué, and the unmistakable Moncler heritage — now available at VÉLORA.</p>
+          <a href="#product/moncler-maya-blue" class="btn-primary">Discover →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Brands Grid -->
+    <section class="section">
+      <div class="section-header">
+        <p class="section-eyebrow">Houses</p>
+        <h2 class="section-title">Shop by Brand</h2>
+      </div>
+      <div class="product-grid">
+        ${['Nike','Moncler','Adidas','Gucci','Louis Vuitton','Puma','Lacoste'].map(brand => {
+          const prods = getProductsByBrand(brand);
+          const img = prods[0]?.image || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFhMTYxMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMmYyMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlbDiUxPUkE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5DT0xMRUNUSU9OPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4=';
+          return `
+            <a href="#brands/${brand}" class="product-card">
+              <div class="product-image">
+                <img src="${img}" alt="${brand}">
+              </div>
+              <div class="product-info">
+                <div class="product-brand">${brand}</div>
+                <div class="product-name">${prods.length} Piece${prods.length !== 1 ? 's' : ''}</div>
+              </div>
+            </a>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+
+  // Render featured products
+  const grid = document.getElementById('featured-grid');
+  if (grid) {
+    grid.innerHTML = getNewArrivals().slice(0, 4).map(p => productCardHTML(p)).join('');
+  }
+}
+
+function productCardHTML(p) {
+  const price = p.salePrice ? `
+    <span class="price-current">${formatPrice(p.salePrice)}</span>
+    <span class="price-old">${formatPrice(p.price)}</span>
+  ` : `<span class="price-current">${formatPrice(p.price)}</span>`;
+
+  const badge = p.salePrice ? '<span class="product-badge sale">Sale</span>' :
+                p.newArrival ? '<span class="product-badge">New</span>' : '';
+
+  return `
+    <article class="product-card">
+      <div class="product-image">
+        ${badge}
+        <a href="#product/${p.id}"><img src="${p.image}" alt="${p.brand} ${p.name}" loading="lazy"></a>
+        <div class="product-actions">
+          <button class="btn-icon" onclick="event.preventDefault(); quickAdd('${p.id}')" title="Quick Add">+</button>
+          <a href="#product/${p.id}" class="btn-icon" title="View">→</a>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <a href="#product/${p.id}" class="product-name">${p.name}</a>
+        <div class="product-price">${price}</div>
+      </div>
+    </article>
+  `;
+}
+
+function renderProductGrid(products, title, desc) {
+  const main = document.getElementById('main-content');
+  main.innerHTML = `
+    <section class="section page-content">
+      <div class="section-header">
+        <p class="section-eyebrow">Collection</p>
+        <h2 class="section-title">${title}</h2>
+        <p class="section-desc">${desc}</p>
+      </div>
+      <div class="filters">
+        <select class="filter-select" id="sort-select" onchange="sortProducts(this.value)">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+        <select class="filter-select" id="brand-filter" onchange="filterByBrand(this.value)">
+          <option value="">All Brands</option>
+          ${[...new Set(products.map(p => p.brand))].map(b => `<option value="${b}">${b}</option>`).join('')}
+        </select>
+      </div>
+      <div class="product-grid" id="product-grid">
+        ${products.length ? products.map(p => productCardHTML(p)).join('') : '<p style="grid-column:1/-1;text-align:center;color:var(--gray);">No products found.</p>'}
+      </div>
+    </section>
+  `;
+  window._currentProducts = products;
+}
+
+function sortProducts(val) {
+  let prods = [...(window._currentProducts || [])];
+  if (val === 'price-asc') prods.sort((a,b) => (a.salePrice||a.price) - (b.salePrice||b.price));
+  else if (val === 'price-desc') prods.sort((a,b) => (b.salePrice||b.price) - (a.salePrice||a.price));
+  else if (val === 'newest') prods = prods.filter(p => p.newArrival).concat(prods.filter(p => !p.newArrival));
+  document.getElementById('product-grid').innerHTML = prods.map(p => productCardHTML(p)).join('');
+}
+
+function filterByBrand(brand) {
+  let prods = window._currentProducts || [];
+  if (brand) prods = prods.filter(p => p.brand === brand);
+  document.getElementById('product-grid').innerHTML = prods.map(p => productCardHTML(p)).join('');
+}
+
+function renderProductPage(id) {
+  const p = getProductById(id);
+  const main = document.getElementById('main-content');
+  if (!p) {
+    main.innerHTML = '<section class="section page-content"><p>Product not found.</p><a href="#home">Return Home</a></section>';
+    return;
+  }
+
+  const priceHTML = p.salePrice
+    ? `<span class="price-current">${formatPrice(p.salePrice)}</span> <span class="price-old">${formatPrice(p.price)}</span>`
+    : `<span class="price-current">${formatPrice(p.price)}</span>`;
+
+  main.innerHTML = `
+    <section class="product-page page-content" style="padding: 2rem;">
+      <div class="product-gallery">
+        <div class="product-main-img">
+          <img src="${p.images[0]}" alt="${p.name}" id="main-product-img">
+        </div>
+        <div class="product-thumbs">
+          ${p.images.map((img, i) => `<img src="${img}" class="${i===0?'active':''}" onclick="document.getElementById('main-product-img').src=this.src; document.querySelectorAll('.product-thumbs img').forEach(t=>t.classList.remove('active')); this.classList.add('active');">`).join('')}
+        </div>
+      </div>
+      <div class="product-details">
+        <p class="brand">${p.brand}</p>
+        <h1>${p.name}</h1>
+        <div class="price">${priceHTML}</div>
+        <p class="desc">${p.description}</p>
+        
+        <div class="color-selector">
+          <label>Color</label>
+          <div class="color-options" id="color-options">
+            ${p.colors.map((c, i) => `
+              <button class="color-btn ${i===0?'selected':''}" data-color="${c}" 
+                style="background:${colorToHex(c)}" 
+                title="${c}"
+                onclick="selectColor(this)"></button>
+            `).join('')}
+          </div>
+          <p style="font-size:0.85rem;color:var(--gray);margin-top:0.5rem;" id="selected-color">${p.colors[0]}</p>
+        </div>
+
+        <div class="size-selector">
+          <label>Size</label>
+          <div class="size-options" id="size-options">
+            ${p.sizes.map((s, i) => `
+              <button class="size-btn ${i===0?'selected':''}" data-size="${s}" onclick="selectSize(this)">${s}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <button class="add-to-cart-btn" onclick="addCurrentToCart('${p.id}')">Add to Cart — ${formatPrice(p.salePrice || p.price)}</button>
+        
+        <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.05);font-size:0.85rem;color:var(--gray);">
+          <p>✓ Authentic branded product</p>
+          <p>✓ Free shipping on orders over €250</p>
+          <p>✓ 30-day returns</p>
+          <p style="margin-top:1rem;font-size:0.8rem;">VÉLORA is an independent retailer. Not an official partner of the brands shown.</p>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function colorToHex(name) {
+  const map = {
+    'Navy Blue': '#1a2a4a', 'Dark Blue': '#0d1b2a', 'Black': '#111', 'Cobalt': '#0047ab',
+    'Orange/White': '#ff6b00', 'University Red': '#c8102e', 'White': '#f5f5f5',
+    'Core Black': '#1a1a1a', 'Cloud White': '#f0f0f0', 'Navy': '#001f3f', 'Red': '#c41e3a',
+    'Green': '#006400', 'Beige': '#d4c4a8', 'Ivory': '#fffff0', 'Rose': '#e8b4b8',
+    'Dark Grey': '#333', 'Olive': '#556b2f', 'White/Monogram': '#e8e0d0'
+  };
+  return map[name] || '#888';
+}
+
+function selectColor(btn) {
+  document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('selected-color').textContent = btn.dataset.color;
+}
+
+function selectSize(btn) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function addCurrentToCart(id) {
+  const size = document.querySelector('.size-btn.selected')?.dataset.size || 'M';
+  const color = document.querySelector('.color-btn.selected')?.dataset.color || 'Default';
+  addToCart(id, size, color);
+}
+
+function quickAdd(id) {
+  const p = getProductById(id);
+  if (p) addToCart(id, p.sizes[0], p.colors[0]);
+}
+
+function renderBrandsPage() {
+  const main = document.getElementById('main-content');
+  const brands = ['Nike', 'Moncler', 'Lacoste', 'Puma', 'Adidas', 'Louis Vuitton', 'Gucci'];
+  main.innerHTML = `
+    <section class="section page-content">
+      <div class="section-header">
+        <p class="section-eyebrow">Maisons</p>
+        <h2 class="section-title">Our Brands</h2>
+        <p class="section-desc">Authentic pieces from the world’s most respected fashion and sportswear houses.</p>
+      </div>
+      <div class="product-grid">
+        ${brands.map(b => {
+          const prods = getProductsByBrand(b);
+          return `
+            <a href="#brands/${b}" class="product-card">
+              <div class="product-image" style="aspect-ratio:1;">
+                <img src="${prods[0]?.image || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTAwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFhMTYxMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMmYyMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iciIgY3g9Ii41IiBjeT0iLjQiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWE4NmMiIHN0b3Atb3BhY2l0eT0iLjIyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhODZjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJ1cmwoI3IpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTQwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODZjIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjg1Ij48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNzAiIHI9IjU1IiAvPjxwYXRoIGQ9Ik0zMDAgNjQwIFEzMDAgNDAwIDQwMCAzNzAgUTUwMCA0MDAgNTAwIDY0MCIgLz48L2c+Cjx0ZXh0IHg9IjQwMCIgeT0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1NCIgbGV0dGVyLXNwYWNpbmc9IjgiIGZpbGw9IiNmOGY1ZjAiPlbDiUxPUkE8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iODUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIiBmaWxsPSIjYzlhODZjIj5DT0xMRUNUSU9OPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI3NDAiIGhlaWdodD0iOTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE4NmMiIHN0cm9rZS1vcGFjaXR5PSIuMjUiLz48L3N2Zz4='}" alt="${b}">
+              </div>
+              <div class="product-info text-center">
+                <div class="product-name" style="font-size:1.4rem;">${b}</div>
+                <div class="product-brand">${prods.length} products</div>
+              </div>
+            </a>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function renderCheckout() {
+  const main = document.getElementById('main-content');
+  if (cart.length === 0) {
+    main.innerHTML = `
+      <section class="section page-content text-center">
+        <h2 class="section-title">Your cart is empty</h2>
+        <a href="#home" class="btn-primary" style="margin-top:2rem;">Continue Shopping</a>
+      </section>
+    `;
+    return;
+  }
+
+  main.innerHTML = `
+    <section class="section page-content">
+      <div class="section-header">
+        <p class="section-eyebrow">Secure Checkout</p>
+        <h2 class="section-title">Complete Your Order</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:3rem;max-width:1000px;margin:0 auto;">
+        <form class="checkout-form" onsubmit="submitOrder(event)">
+          <h3 style="margin-bottom:1.5rem;font-size:1.2rem;">Shipping Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" required name="firstName">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" required name="lastName">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" required name="email">
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" required name="address">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" required name="city">
+            </div>
+            <div class="form-group">
+              <label>Postal Code</label>
+              <input type="text" required name="postal">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <select name="country" required>
+              <option value="NL">Netherlands</option>
+              <option value="BE">Belgium</option>
+              <option value="DE">Germany</option>
+              <option value="FR">France</option>
+              <option value="IT">Italy</option>
+              <option value="ES">Spain</option>
+              <option value="GB">United Kingdom</option>
+              <option value="US">United States</option>
+            </select>
+          </div>
+
+          <h3 style="margin:2rem 0 1.5rem;font-size:1.2rem;">Payment Method</h3>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="•••• •••• •••• ••••" name="card" required pattern="[0-9\\s]{13,19}">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" placeholder="MM/YY" name="expiry" required>
+            </div>
+            <div class="form-group">
+              <label>CVC</label>
+              <input type="text" placeholder="•••" name="cvc" required pattern="[0-9]{3,4}">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:1.5rem;justify-content:center;">
+            Place Order — ${formatPrice(getCartTotal())}
+          </button>
+          <p style="font-size:0.75rem;color:var(--gray);margin-top:1rem;text-align:center;">
+            This is a demonstration checkout. No real payment will be processed.
+          </p>
+        </form>
+
+        <div style="background:var(--black-soft);padding:2rem;border-radius:8px;border:1px solid rgba(201,168,108,0.15);height:fit-content;">
+          <h3 style="margin-bottom:1.5rem;">Order Summary</h3>
+          ${cart.map(item => `
+            <div style="display:flex;gap:1rem;margin-bottom:1rem;font-size:0.9rem;">
+              <img src="${item.image}" style="width:60px;height:75px;object-fit:cover;border-radius:4px;">
+              <div>
+                <div>${item.brand} ${item.name}</div>
+                <div style="color:var(--gray);">${item.color} / ${item.size} × ${item.qty}</div>
+                <div style="color:var(--champagne);">${formatPrice(item.price * item.qty)}</div>
+              </div>
+            </div>
+          `).join('')}
+          <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:1rem;margin-top:1rem;display:flex;justify-content:space-between;font-size:1.2rem;">
+            <span>Total</span>
+            <span style="color:var(--champagne);font-weight:600;">${formatPrice(getCartTotal())}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  showToast('Order received! (Demo only — no payment processed)');
+  cart = [];
+  saveCart();
+  setTimeout(() => { window.location.hash = 'home'; }, 2000);
+}
+
+function renderAbout() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = `
+    <section class="section page-content">
+      <div class="section-header">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">About VÉLORA</h2>
+      </div>
+      <div style="max-width:700px;margin:0 auto;font-size:1.1rem;line-height:1.8;color:var(--gray-light);">
+        <p style="margin-bottom:1.5rem;">VÉLORA is a modern European fashion boutique dedicated to authentic, high-quality pieces from the world’s most respected houses.</p>
+        <p style="margin-bottom:1.5rem;">We curate collections of outerwear, sneakers, hoodies, tracksuits and accessories from brands including Moncler, Nike, Adidas, Gucci, Louis Vuitton, Lacoste and Puma — selected for their craftsmanship, heritage and contemporary relevance.</p>
+        <p style="margin-bottom:1.5rem;">Our name draws from the French “velours” and the idea of a refined, tactile experience of style. We believe clothing should feel intentional, luxurious and personal.</p>
+        <p style="margin-bottom:1.5rem;"><strong style="color:var(--ivory);">Authenticity Guarantee</strong><br>Every item we offer is genuine. We source through authorized channels and stand behind the provenance of every piece.</p>
+        <p style="font-size:0.9rem;color:var(--gray);">VÉLORA is an independent retailer and is not affiliated with or endorsed by the brands whose products we sell.</p>
+      </div>
+    </section>
+  `;
+}
+
+function renderContact() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = `
+    <section class="section page-content">
+      <div class="section-header">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-title">Contact Us</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:900px;margin:0 auto;">
+        <div>
+          <h3 style="margin-bottom:1.5rem;font-size:1.2rem;">Customer Service</h3>
+          <p style="color:var(--gray-light);margin-bottom:1rem;">
+            Email: <a href="mailto:Vélora@Yahoo.com" style="color:var(--champagne);">Vélora@Yahoo.com</a>
+            <span style="color:var(--gray);"> / </span>
+            <a href="mailto:Vélora@outlook.com" style="color:var(--champagne);">Vélora@outlook.com</a>
+          </p>
+          <p style="color:var(--gray-light);margin-bottom:1rem;">
+            Phone: <a href="tel:+31687507589" style="color:var(--champagne);">06 8750 7589</a>
+          </p>
+          <p style="color:var(--gray-light);margin-bottom:1rem;">
+            WhatsApp: <a href="https://wa.me/31687507589" target="_blank" rel="noopener" style="color:var(--champagne);">06 8750 7589</a>
+          </p>
+          <p style="color:var(--gray-light);margin-bottom:2rem;">Hours: Mon–Fri 09:00–18:00 CET</p>
+          
+          <h3 style="margin-bottom:1rem;font-size:1.2rem;">Visit</h3>
+          <p style="color:var(--gray-light);">VÉLORA Flagship<br>Herengracht 450<br>1017 CA Amsterdam<br>Netherlands</p>
+        </div>
+        <form onsubmit="event.preventDefault(); showToast('Message sent! We will reply shortly.'); this.reset();">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Send Message</button>
+        </form>
+      </div>
+    </section>
+  `;
+}
+
+function initSearch() {
+  const input = document.querySelector('.search-box input');
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) return;
+      const results = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q)
+      );
+      renderProductGrid(results, `Search: “${q}”`, `${results.length} result${results.length !== 1 ? 's' : ''} found`);
+      e.target.value = '';
+    }
+  });
+}
+
+function showToast(msg) {
+  let toast = document.querySelector('.toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function closeMobile() {
+  document.querySelector('.mobile-nav')?.classList.remove('open');
+  document.querySelector('.overlay')?.classList.remove('show');
+}
+  </script>
+</body>
+</html>
